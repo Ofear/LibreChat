@@ -2,10 +2,10 @@ import { Navigate } from 'react-router-dom';
 import {
   PromptsView,
   PromptForm,
-  CreatePromptForm,
   EmptyPromptPreview,
 } from '~/components/Prompts';
 import DashboardRoute from './Layouts/Dashboard';
+import DrClawMonitor from '~/components/DrClawMonitor';
 
 const dashboardRoutes = {
   path: 'd/*',
@@ -73,8 +73,12 @@ const dashboardRoutes = {
       ],
     },
     {
+      path: 'agents',
+      element: <DrClawMonitor />,
+    },
+    {
       path: '*',
-      element: <Navigate to="/d/files" replace={true} />,
+      element: <Navigate to="/d/agents" replace={true} />,
     },
   ],
 };
